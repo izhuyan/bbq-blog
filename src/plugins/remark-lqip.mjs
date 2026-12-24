@@ -9,8 +9,8 @@ async function resolveImagePath(url, markdownPath) {
 	}
 
 	if (url.startsWith('/')) {
-		const withoutBase = url.replace(/^\/bbq-blog/, '');
-		return path.join(process.cwd(), 'public', withoutBase.replace(/^\//, ''));
+		const withoutBase = url.replace(/^\/bbq-blog/, '').replace(/^\//, '');
+		return path.join(process.cwd(), 'public', withoutBase);
 	}
 
 	if (!markdownPath) {

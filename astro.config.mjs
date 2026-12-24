@@ -8,8 +8,8 @@ import { remarkLqip } from './src/plugins/remark-lqip.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://izhuyan.github.io',
-	base: '/bbq-blog',
+	site: 'https://logtaptap.com',
+	base: '/',
 	integrations: [mdx(), sitemap(), react()],
 	markdown: {
 		remarkPlugins: [remarkLqip],
