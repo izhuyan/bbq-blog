@@ -10,6 +10,9 @@ import { remarkLqip } from './src/plugins/remark-lqip.mjs';
 export default defineConfig({
 	site: 'https://logtaptap.com',
 	base: '/',
+	build: {
+		inlineStylesheets: 'always',
+	},
 	integrations: [mdx(), sitemap(), react()],
 	markdown: {
 		remarkPlugins: [remarkLqip],
