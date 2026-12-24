@@ -10,12 +10,31 @@ interface Props {
 }
 
 const { src, width, height, alt = '' } = Astro.props;
+
+function resolvePublicSrc(path: string) {
+	if (/^(https?:)?\/\//.test(path)) {
+		return path;
+	}
+
+	const base = import.meta.env.BASE_URL;
+	if (path.startsWith(base) || path.startsWith(base.replace(/\/$/, '') + '/')) {
+		return path;
+	}
+
+	if (path.startsWith('/')) {
+		return `${base.replace(/\/$/, '')}${path}`;
+	}
+
+	return path;
+}
+
+const resolvedSrc = typeof src === 'string' ? resolvePublicSrc(src) : src;
 ---
 
 {
-	typeof src === 'string' ? (
-		<img src={src} width={width} height={height} alt={alt} />
+	typeof resolvedSrc === 'string' ? (
+		<img src={resolvedSrc} width={width} height={height} alt={alt} />
 	) : (
-		<Image src={src} width={width} height={height} alt={alt} />
+		<Image src={resolvedSrc} width={width} height={height} alt={alt} />
 	)
 }

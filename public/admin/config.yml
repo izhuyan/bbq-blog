@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 
-# 本地开发：打开 /admin/index.html，选择「使用本地仓库」并选中项目根目录。
-# 部署到 GitHub 后：把 backend.repo 改成「用户名/仓库名」，再用 Token 或 OAuth 登录。
+# 本地开发：打开 /bbq-blog/admin/index.html，选择「使用本地仓库」并选中项目根目录。
+# 部署到 GitHub 后：打开 https://izhuyan.github.io/bbq-blog/admin/ ，再用 Token 或 OAuth 登录。
 backend:
   name: github
   repo: izhuyan/bbq-blog
   branch: main
 
 media_folder: public/images/uploads
-public_folder: /images/uploads
+public_folder: /bbq-blog/images/uploads
 
 media_libraries:
   default:
@@ -31,7 +31,7 @@ collections:
     extension: md
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    preview_path: blog/{{slug}}
+    preview_path: bbq-blog/blog/{{slug}}
     summary: "{{title}}"
     sortable_fields: [pubDate, title]
     fields:
@@ -62,7 +62,7 @@ collections:
     extension: mdx
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    preview_path: blog/{{slug}}
+    preview_path: bbq-blog/blog/{{slug}}
     summary: "{{title}}"
     sortable_fields: [pubDate, title]
     fields:
