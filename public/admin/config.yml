@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# 本地开发：打开 /admin/index.html，选择「使用本地仓库」并选中项目根目录。
+# 部署到 GitHub 后：把 backend.repo 改成「用户名/仓库名」，再用 Token 或 OAuth 登录。
+backend:
+  name: github
+  repo: izhuyan/bbq-blog
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: unicode
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: 文章
+    label_singular: 文章
+    icon: article
+    folder: src/content/blog
+    extension: md
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: blog/{{slug}}
+    summary: "{{title}}"
+    sortable_fields: [pubDate, title]
+    fields:
+      - { name: title, label: 标题, widget: string }
+      - { name: description, label: 摘要, widget: text }
+      - {
+          name: pubDate,
+          label: 发布日期,
+          widget: datetime,
+          type: date,
+          default: "{{now}}",
+        }
+      - {
+          name: updatedDate,
+          label: 更新日期,
+          widget: datetime,
+          type: date,
+          required: false,
+        }
+      - { name: heroImage, label: 封面图, widget: image, required: false }
+      - { name: body, label: 正文, widget: markdown }
+
+  - name: blog_mdx
+    label: MDX 文章
+    label_singular: MDX 文章
+    icon: code
+    folder: src/content/blog
+    extension: mdx
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: blog/{{slug}}
+    summary: "{{title}}"
+    sortable_fields: [pubDate, title]
+    fields:
+      - { name: title, label: 标题, widget: string }
+      - { name: description, label: 摘要, widget: text }
+      - {
+          name: pubDate,
+          label: 发布日期,
+          widget: datetime,
+          type: date,
+          default: "{{now}}",
+        }
+      - {
+          name: updatedDate,
+          label: 更新日期,
+          widget: datetime,
+          type: date,
+          required: false,
+        }
+      - { name: heroImage, label: 封面图, widget: image, required: false }
+      - { name: body, label: 正文, widget: markdown }
