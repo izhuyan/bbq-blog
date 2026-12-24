@@ -1,5 +1,6 @@
 # build output
 dist/
+public/.image-cache/
 # generated types
 .astro/
 

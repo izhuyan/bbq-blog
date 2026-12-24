@@ -17,7 +17,6 @@ const posts = (await getCollection('blog'))
 	.filter((post) => post.data.tags?.includes(tag))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
-
 <SiteLayout title={`标签：${tag}`}>
 	{
 		posts.map((post, index) => {
@@ -49,3 +48,4 @@ const posts = (await getCollection('blog'))
 		})
 	}
 </SiteLayout>
+

@@ -6,7 +6,7 @@ import 'yet-another-react-lightbox/styles.css';
 type Slide = { src: string; alt?: string };
 
 function imageSrc(img: HTMLImageElement) {
-	return img.dataset.full || img.currentSrc || img.src;
+	return img.dataset.original || img.dataset.full || img.currentSrc || img.src;
 }
 
 function collectImages() {
