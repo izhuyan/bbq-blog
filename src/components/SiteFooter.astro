@@ -1,0 +1,13 @@
+---
+import { SITE_TITLE } from '../consts';
+import { withBase } from '../utils/paths';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<a href={withBase('/')}>{SITE_TITLE}</a>
+	<span> · {year}</span>
+	<span> · </span>
+	<a href={withBase('/rss.xml')}>RSS</a>
+</footer>

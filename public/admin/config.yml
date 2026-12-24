@@ -53,6 +53,7 @@ collections:
           required: false,
         }
       - { name: heroImage, label: 封面图, widget: image, required: false }
+      - { name: tags, label: 标签, widget: list, required: false }
       - { name: body, label: 正文, widget: markdown }
 
   - name: blog_mdx
@@ -84,4 +85,5 @@ collections:
           required: false,
         }
       - { name: heroImage, label: 封面图, widget: image, required: false }
+      - { name: tags, label: 标签, widget: list, required: false }
       - { name: body, label: 正文, widget: markdown }

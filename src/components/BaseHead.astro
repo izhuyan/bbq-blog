@@ -22,6 +22,18 @@ const { title, description, image = FallbackImage } = Astro.props;
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script is:inline>
+	(() => {
+		const mode = localStorage.getItem('bbq-theme');
+		const resolved =
+			mode === 'light' || mode === 'dark'
+				? mode
+				: window.matchMedia('(prefers-color-scheme: light)').matches
+					? 'light'
+					: 'dark';
+		document.documentElement.dataset.theme = resolved;
+	})();
+</script>
 <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 <link rel="icon" href={withBase('/favicon.ico')} />
 <link rel="sitemap" href={withBase('/sitemap-index.xml')} />

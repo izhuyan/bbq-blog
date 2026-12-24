@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import ProgressiveImage from '../../components/ProgressiveImage.astro';
+import TimelineItem from '../../components/TimelineItem.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { formatPostMeta } from '../../utils/dates';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	const tags = [...new Set(posts.flatMap((post) => post.data.tags ?? []))];
+	return tags.map((tag) => ({ params: { tag } }));
+}
+
+const { tag } = Astro.params;
+const posts = (await getCollection('blog'))
+	.filter((post) => post.data.tags?.includes(tag))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<SiteLayout title={`标签：${tag}`}>
+	{
+		posts.map((post, index) => {
+			const meta = formatPostMeta(post.data.pubDate);
+			return (
+				<TimelineItem last={index === posts.length - 1}>
+					<Fragment slot="meta">
+						{meta.time && (
+							<>
+								<span>{meta.time}</span>
+								<span class="dot"></span>
+							</>
+						)}
+						<span>{meta.day}</span>
+						<span class="dot"></span>
+						<span>{meta.weekday}</span>
+					</Fragment>
+					<a class="tl-title text-hover" href={withBase(`/blog/${post.id}/`)}>
+						{post.data.title}
+					</a>
+					{post.data.description && <p class="tl-excerpt">{post.data.description}</p>}
+					{post.data.heroImage && (
+						<a class="tl-cover" href={withBase(`/blog/${post.id}/`)}>
+							<ProgressiveImage src={post.data.heroImage} alt={post.data.title} width={720} />
+						</a>
+					)}
+				</TimelineItem>
+			);
+		})
+	}
+</SiteLayout>

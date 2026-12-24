@@ -1,0 +1,43 @@
+---
+---
+
+<button
+	id="theme-toggle"
+	class="icon-btn"
+	type="button"
+	title="主题：跟随系统 / 亮色 / 暗色"
+	aria-label="切换主题"
+>
+	<svg viewBox="0 0 1024 1024" aria-hidden="true">
+		<path
+			d="M512 128c-213.333 0-384 170.667-384 384s170.667 384 384 384 384-170.667 384-384-170.667-384-384-384zm0 691.2V204.8c170.667 0 307.2 136.533 307.2 307.2S682.667 819.2 512 819.2z"
+		></path>
+	</svg>
+</button>
+
+<script is:inline>
+	(() => {
+		const key = 'bbq-theme';
+		const button = document.getElementById('theme-toggle');
+		const apply = (mode) => {
+			const resolved =
+				mode === 'light' || mode === 'dark'
+					? mode
+					: window.matchMedia('(prefers-color-scheme: light)').matches
+						? 'light'
+						: 'dark';
+			document.documentElement.dataset.theme = resolved;
+		};
+
+		button?.addEventListener('click', () => {
+			const current = localStorage.getItem(key);
+			const next = current === 'light' ? 'dark' : current === 'dark' ? '' : 'light';
+			if (next) {
+				localStorage.setItem(key, next);
+			} else {
+				localStorage.removeItem(key);
+			}
+			apply(next);
+		});
+	})();
+</script>

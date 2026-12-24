@@ -1,0 +1,37 @@
+---
+import { withBase } from '../utils/paths';
+
+const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '') || '/';
+const current = pathname.startsWith('/') ? pathname : `/${pathname}`;
+
+const items = [
+	{ href: '/', label: '首页' },
+	{ href: '/about', label: '关于' },
+	{ href: '/tags', label: '标签' },
+	{ href: '/archive', label: '归档' },
+	{ href: '/links', label: '友情链接' },
+];
+
+function isActive(href: string) {
+	if (href === '/') {
+		return current === '/' || current === '';
+	}
+	return current === href || current.startsWith(`${href}/`);
+}
+---
+
+<nav id="site-nav" class="site-nav" aria-label="站点导航">
+	{
+		items.map((item) => (
+			<a href={withBase(item.href)} class:list={{ active: isActive(item.href) }}>
+				{item.label}
+			</a>
+		))
+	}
+</nav>
+
+<script is:inline>
+	document.getElementById('menu-toggle')?.addEventListener('click', () => {
+		document.getElementById('site-nav')?.classList.toggle('open');
+	});
+</script>

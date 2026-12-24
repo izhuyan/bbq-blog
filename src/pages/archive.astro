@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import TimelineItem from '../components/TimelineItem.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { formatPostMeta } from '../utils/dates';
+import { withBase } from '../utils/paths';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const groups = new Map<number, typeof posts>();
+for (const post of posts) {
+	const year = post.data.pubDate.getFullYear();
+	const list = groups.get(year) ?? [];
+	list.push(post);
+	groups.set(year, list);
+}
+---
+
+<SiteLayout title="归档">
+	{
+		[...groups.entries()].map(([year, yearPosts], groupIndex, all) => (
+			<TimelineItem last={groupIndex === all.length - 1}>
+				<Fragment slot="meta">
+					<span>{year}</span>
+				</Fragment>
+				<h2 class="archive-year">{year}</h2>
+				<div class="archive-list">
+					{yearPosts.map((post) => (
+						<a href={withBase(`/blog/${post.id}/`)}>
+							<span>{post.data.title}</span>
+							<span>{formatPostMeta(post.data.pubDate).day}</span>
+						</a>
+					))}
+				</div>
+			</TimelineItem>
+		))
+	}
+</SiteLayout>
