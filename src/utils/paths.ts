@@ -11,6 +11,8 @@ export function withBase(path: string): string {
 		return normalizedBase;
 	}
 
-	const normalizedPath = path.startsWith('/') ? path.slice(1) : path;
-	return `${normalizedBase}${normalizedPath}`;
+	const parsed = new URL(path.startsWith('/') ? path : `/${path}`, 'https://example.com');
+	let pathname = parsed.pathname.replace(/\/+$/, '');
+	pathname = pathname.replace(/^\//, '');
+	return `${normalizedBase}${pathname}${parsed.search}${parsed.hash}`;
 }

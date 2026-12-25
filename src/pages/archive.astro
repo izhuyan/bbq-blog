@@ -28,7 +28,7 @@ for (const post of posts) {
 				<h2 class="archive-year">{year}</h2>
 				<div class="archive-list">
 					{yearPosts.map((post) => (
-						<a href={postHref(post)}>
+						<a href={withBase(`/blog/${post.id}`)}>
 							<span>{post.data.title}</span>
 							<span>{formatPostMeta(post.data.pubDate).day}</span>
 						</a>

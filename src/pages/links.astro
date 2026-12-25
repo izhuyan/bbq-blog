@@ -1,0 +1,27 @@
+---
+import TimelineItem from '../components/TimelineItem.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const links = [
+	{ name: 'Astro', href: 'https://astro.build/' },
+	{ name: 'Sveltia CMS', href: 'https://sveltiacms.app/' },
+];
+---
+
+<SiteLayout title="友情链接">
+	<TimelineItem last>
+		<Fragment slot="meta">
+			<span>友情链接</span>
+		</Fragment>
+		<h1 class="article-title">友情链接</h1>
+		<div class="link-list">
+			{
+				links.map((link) => (
+					<a href={link.href} target="_blank" rel="noreferrer">
+						{link.name}
+					</a>
+				))
+			}
+		</div>
+	</TimelineItem>
+</SiteLayout>
