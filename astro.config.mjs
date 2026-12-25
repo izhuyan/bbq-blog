@@ -18,12 +18,6 @@ export default defineConfig({
 		format: 'file',
 		inlineStylesheets: 'always',
 	},
-	vite: {
-		build: {
-			minify: 'esbuild',
-			cssMinify: true,
-		},
-	},
 	prefetch: {
 		prefetchAll: true,
 		defaultStrategy: 'viewport',
