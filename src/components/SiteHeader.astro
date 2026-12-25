@@ -1,6 +1,7 @@
 ---
 import { SITE_TITLE } from '../consts';
 import { withBase } from '../utils/paths';
+import SiteSearch from './SiteSearch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
@@ -26,6 +27,7 @@ import ThemeToggle from './ThemeToggle.astro';
 				></path>
 			</svg>
 		</a>
+		<SiteSearch />
 		<ThemeToggle />
 		<button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="打开菜单">
 			<svg viewBox="0 0 24 24" aria-hidden="true">

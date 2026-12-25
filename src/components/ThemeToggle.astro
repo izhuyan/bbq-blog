@@ -27,6 +27,11 @@
 						? 'light'
 						: 'dark';
 			document.documentElement.dataset.theme = resolved;
+			if (resolved === 'dark') {
+				document.documentElement.dataset.pfTheme = 'dark';
+			} else {
+				delete document.documentElement.dataset.pfTheme;
+			}
 		};
 
 		button?.addEventListener('click', () => {

@@ -18,7 +18,7 @@ const { title, description, pubDate, updatedDate, heroImage, tags = [], prevPost
 const meta = formatPostMeta(pubDate);
 ---
 
-<SiteLayout title={title} description={description}>
+<SiteLayout title={title} description={description} indexable>
 	<TimelineItem last>
 		<Fragment slot="meta">
 			{meta.time && (
@@ -32,33 +32,35 @@ const meta = formatPostMeta(pubDate);
 			<span>{meta.weekday}</span>
 		</Fragment>
 
-		<h1 class="article-title">{title}</h1>
-		{
-			tags.length > 0 && (
-				<div class="tl-tags">
-					{tags.map((tag) => (
-						<a href={withBase(`/tags/${encodeURIComponent(tag)}/`)}>{tag}</a>
-					))}
-				</div>
-			)
-		}
-		{
-			heroImage && (
-				<div class="article-hero">
-					<ProgressiveImage src={heroImage} alt={title} lightbox priority />
-				</div>
-			)
-		}
-		<div class="markdown-body">
-			<slot />
+		<div data-pagefind-body>
+			<h1 class="article-title">{title}</h1>
+			{
+				tags.length > 0 && (
+					<div class="tl-tags">
+						{tags.map((tag) => (
+							<a href={withBase(`/tags/${encodeURIComponent(tag)}/`)}>{tag}</a>
+						))}
+					</div>
+				)
+			}
+			{
+				heroImage && (
+					<div class="article-hero">
+						<ProgressiveImage src={heroImage} alt={title} lightbox priority />
+					</div>
+				)
+			}
+			<div class="markdown-body">
+				<slot />
+			</div>
+			{
+				updatedDate && (
+					<div class="article-updated">
+						最后一次更新时间: {formatDateTime(updatedDate)}
+					</div>
+				)
+			}
 		</div>
-		{
-			updatedDate && (
-				<div class="article-updated">
-					最后一次更新时间: {formatDateTime(updatedDate)}
-				</div>
-			)
-		}
 		<nav class="pager">
 			{
 				prevPost && (

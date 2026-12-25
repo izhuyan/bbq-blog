@@ -1,0 +1,83 @@
+---
+const base = import.meta.env.BASE_URL;
+const bundlePath = `${base.endsWith('/') ? base : `${base}/`}pagefind/`;
+---
+
+<div class="site-search" data-pagefind-bundle={bundlePath}>
+	<pagefind-config bundle-path={bundlePath}></pagefind-config>
+	<button
+		id="search-toggle"
+		class="icon-btn"
+		type="button"
+		title="搜索 (Ctrl+K)"
+		aria-label="搜索"
+	>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path
+				d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+			></path>
+		</svg>
+	</button>
+	<pagefind-modal reset-on-close></pagefind-modal>
+</div>
+
+<script>
+	type PagefindModal = HTMLElement & { open: () => void };
+
+	let ui: Promise<void> | null = null;
+
+	function loadUi() {
+		if (!ui) {
+			ui = (async () => {
+				const bundle =
+					document.querySelector<HTMLElement>('.site-search')?.dataset.pagefindBundle ??
+					'/pagefind/';
+
+				if (!document.querySelector('link[data-pagefind-ui]')) {
+					const css = document.createElement('link');
+					css.rel = 'stylesheet';
+					css.href = `${bundle}pagefind-component-ui.css`;
+					css.dataset.pagefindUi = '';
+					document.head.appendChild(css);
+				}
+
+				if (!customElements.get('pagefind-modal')) {
+					await import(/* @vite-ignore */ `${bundle}pagefind-component-ui.js`);
+					await customElements.whenDefined('pagefind-modal');
+				}
+
+				await new Promise<void>((resolve) => {
+					requestAnimationFrame(() => resolve());
+				});
+			})();
+		}
+		return ui;
+	}
+
+	async function openSearch() {
+		await loadUi();
+		document.querySelector<PagefindModal>('pagefind-modal')?.open();
+	}
+
+	document.getElementById('search-toggle')?.addEventListener('click', () => {
+		openSearch();
+	});
+
+	window.addEventListener('keydown', (event) => {
+		if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') {
+			return;
+		}
+		const target = event.target;
+		if (
+			target instanceof HTMLElement &&
+			(target.isContentEditable ||
+				target.tagName === 'INPUT' ||
+				target.tagName === 'TEXTAREA' ||
+				target.tagName === 'SELECT')
+		) {
+			return;
+		}
+		event.preventDefault();
+		openSearch();
+	});
+</script>

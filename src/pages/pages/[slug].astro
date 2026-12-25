@@ -18,21 +18,23 @@ const { page } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<SiteLayout title={page.data.title} description={page.data.description}>
+<SiteLayout title={page.data.title} description={page.data.description} indexable>
 	<TimelineItem last>
 		<Fragment slot="meta">
 			<span>页面</span>
 		</Fragment>
-		<h1 class="article-title">{page.data.title}</h1>
-		{
-			page.data.heroImage && (
-				<div class="article-hero">
-					<ProgressiveImage src={page.data.heroImage} alt={page.data.title} />
-				</div>
-			)
-		}
-		<div class="markdown-body">
-			<Content />
+		<div data-pagefind-body>
+			<h1 class="article-title">{page.data.title}</h1>
+			{
+				page.data.heroImage && (
+					<div class="article-hero">
+						<ProgressiveImage src={page.data.heroImage} alt={page.data.title} />
+					</div>
+				)
+			}
+			<div class="markdown-body">
+				<Content />
+			</div>
 		</div>
 	</TimelineItem>
 </SiteLayout>

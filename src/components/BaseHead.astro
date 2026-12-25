@@ -30,6 +30,11 @@ const ogImage = new URL(withBase(image), Astro.site);
 					? 'light'
 					: 'dark';
 		document.documentElement.dataset.theme = resolved;
+		if (resolved === 'dark') {
+			document.documentElement.dataset.pfTheme = 'dark';
+		} else {
+			delete document.documentElement.dataset.pfTheme;
+		}
 
 		const mapUpload = (src) => {
 			if (!src || src.includes('/images/cache/') || src.startsWith('data:')) {

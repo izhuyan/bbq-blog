@@ -1,0 +1,50 @@
+---
+---
+
+<div id="image-preview" class="image-preview" hidden>
+	<img alt="" draggable="false" />
+</div>
+
+<script>
+	import { createImagePreview } from '../utils/preview/create-preview';
+
+	const root = document.getElementById('image-preview');
+	const image = root?.querySelector('img');
+	if (root instanceof HTMLElement && image instanceof HTMLImageElement) {
+		createImagePreview({ root, image });
+	}
+</script>
+
+<style is:global>
+	.image-preview {
+		position: fixed;
+		inset: 0;
+		z-index: 80;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(0, 0, 0, 0.92);
+		touch-action: none;
+		cursor: zoom-out;
+	}
+
+	.image-preview[hidden] {
+		display: none;
+	}
+
+	.image-preview img {
+		max-width: min(96vw, 100%);
+		max-height: 96vh;
+		width: auto;
+		height: auto;
+		border-radius: 0;
+		user-select: none;
+		-webkit-user-drag: none;
+		will-change: transform;
+	}
+
+	.article-hero img,
+	.markdown-body img {
+		cursor: zoom-in;
+	}
+</style>

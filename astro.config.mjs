@@ -1,8 +1,8 @@
 // @ts-check
 
 import mdx from '@astrojs/mdx';
-import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import pagefind from 'astro-pagefind';
 import { defineConfig } from 'astro/config';
 import { uploadImageCache } from './src/integrations/upload-image-cache.mjs';
 import { rehypeUploadImages } from './src/plugins/rehype-upload-images.mjs';
@@ -13,9 +13,16 @@ export default defineConfig({
 	site: 'https://logtaptap.com',
 	base: '/',
 	trailingSlash: 'never',
+	compressHTML: true,
 	build: {
 		format: 'file',
 		inlineStylesheets: 'always',
+	},
+	vite: {
+		build: {
+			minify: 'esbuild',
+			cssMinify: true,
+		},
 	},
 	prefetch: {
 		prefetchAll: true,
@@ -28,7 +35,7 @@ export default defineConfig({
 			rehypePlugins: [rehypeUploadImages],
 		}),
 		sitemap(),
-		react(),
+		pagefind(),
 	],
 	markdown: {
 		remarkPlugins: [remarkLqip],
