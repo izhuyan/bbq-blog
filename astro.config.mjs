@@ -1,6 +1,7 @@
 // @ts-check
 
 import mdx from '@astrojs/mdx';
+import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import pagefind from 'astro-pagefind';
 import { defineConfig } from 'astro/config';
@@ -22,12 +23,24 @@ export default defineConfig({
 		prefetchAll: true,
 		defaultStrategy: 'viewport',
 	},
+	vite: {
+		server: {
+			proxy: {
+				'/api/comments': {
+					target: 'https://comment.logtaptap.com',
+					changeOrigin: true,
+					secure: true,
+				},
+			},
+		},
+	},
 	integrations: [
 		uploadImageCache(),
 		mdx({
 			remarkPlugins: [remarkLqip],
 			rehypePlugins: [rehypeUploadImages],
 		}),
+		react(),
 		sitemap(),
 		pagefind(),
 	],

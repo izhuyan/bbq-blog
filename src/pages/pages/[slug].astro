@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import CommentsMount from '../../components/comments/CommentsMount.astro';
 import ProgressiveImage from '../../components/ProgressiveImage.astro';
 import TimelineItem from '../../components/TimelineItem.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
@@ -37,4 +38,5 @@ const { Content } = await render(page);
 			</div>
 		</div>
 	</TimelineItem>
+	<CommentsMount slug={`/pages/${page.id}`} />
 </SiteLayout>

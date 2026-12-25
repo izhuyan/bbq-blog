@@ -1,4 +1,5 @@
 ---
+import CommentsMount from '../components/comments/CommentsMount.astro';
 import TimelineItem from '../components/TimelineItem.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
@@ -16,4 +17,5 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 			</div>
 		</div>
 	</TimelineItem>
+	<CommentsMount slug="/about" />
 </SiteLayout>

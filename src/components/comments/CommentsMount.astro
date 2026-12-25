@@ -1,0 +1,13 @@
+---
+import { CommentApp } from './CommentApp';
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<div class="comment-root" data-pagefind-ignore="all">
+	<CommentApp client:visible={{ rootMargin: '200px' }} slug={slug} />
+</div>
