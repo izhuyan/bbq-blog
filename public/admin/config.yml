@@ -56,6 +56,29 @@ collections:
       - { name: tags, label: 标签, widget: list, required: false }
       - { name: body, label: 正文, widget: markdown }
 
+  - name: pages
+    label: 页面
+    label_singular: 页面
+    icon: article
+    folder: src/content/pages
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    preview_path: pages/{{slug}}
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: 标题, widget: string }
+      - { name: description, label: 摘要, widget: text, required: false }
+      - {
+          name: pubDate,
+          label: 发布日期,
+          widget: datetime,
+          type: date,
+          required: false,
+        }
+      - { name: heroImage, label: 封面图, widget: image, required: false }
+      - { name: body, label: 正文, widget: markdown }
+
   - name: blog_mdx
     label: MDX 文章
     label_singular: MDX 文章

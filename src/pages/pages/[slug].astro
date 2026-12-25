@@ -1,0 +1,38 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import ProgressiveImage from '../../components/ProgressiveImage.astro';
+import TimelineItem from '../../components/TimelineItem.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+	const pages = await getCollection('pages');
+	return pages.map((page) => ({
+		params: { slug: page.id },
+		props: { page },
+	}));
+}
+
+type Props = { page: CollectionEntry<'pages'> };
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<SiteLayout title={page.data.title} description={page.data.description}>
+	<TimelineItem last>
+		<Fragment slot="meta">
+			<span>页面</span>
+		</Fragment>
+		<h1 class="article-title">{page.data.title}</h1>
+		{
+			page.data.heroImage && (
+				<div class="article-hero">
+					<ProgressiveImage src={page.data.heroImage} alt={page.data.title} />
+				</div>
+			)
+		}
+		<div class="markdown-body">
+			<Content />
+		</div>
+	</TimelineItem>
+</SiteLayout>

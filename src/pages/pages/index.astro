@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import TimelineItem from '../../components/TimelineItem.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { withBase } from '../../utils/paths';
+
+const pages = (await getCollection('pages')).sort((a, b) => a.id.localeCompare(b.id, 'zh-CN'));
+---
+
+<SiteLayout title="页面压测" description="200 条测试页面">
+	<TimelineItem last>
+		<Fragment slot="meta">
+			<span>页面</span>
+		</Fragment>
+		<h1 class="article-title">页面列表 · {pages.length}</h1>
+		<div class="archive-list">
+			{
+				pages.map((page) => (
+					<a href={withBase(`/pages/${page.id}`)}>
+						<span>{page.data.title}</span>
+					</a>
+				))
+			}
+		</div>
+	</TimelineItem>
+</SiteLayout>

@@ -2,7 +2,7 @@
 title: First post3333
 description: Lorem ipsum dolor sit amet
 pubDate: 2022-07-08
-heroImage: ../../assets/blog-placeholder-3.jpg
+heroImage: /images/uploads/blog-placeholder-3.jpg
 tags: [博客]
 ---
 

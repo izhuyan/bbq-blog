@@ -2,7 +2,7 @@
 title: 'Second post'
 description: 'Lorem ipsum dolor sit amet'
 pubDate: 2022-07-15
-heroImage: '../../assets/blog-placeholder-4.jpg'
+heroImage: /images/uploads/blog-placeholder-4.jpg
 tags: [生活]
 ---
 

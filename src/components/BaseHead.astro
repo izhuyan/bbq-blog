@@ -2,21 +2,19 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
-import type { ImageMetadata } from 'astro';
-import FallbackImage from '../assets/blog-placeholder-1.jpg';
 import { SITE_TITLE } from '../consts';
 import { withBase } from '../utils/paths';
-import { Font } from 'astro:assets';
 
 interface Props {
 	title: string;
 	description: string;
-	image?: ImageMetadata;
+	image?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, image = '/images/uploads/blog-placeholder-1.jpg' } = Astro.props;
+const ogImage = new URL(withBase(image), Astro.site);
 ---
 
 <!-- Global Metadata -->
@@ -32,6 +30,50 @@ const { title, description, image = FallbackImage } = Astro.props;
 					? 'light'
 					: 'dark';
 		document.documentElement.dataset.theme = resolved;
+
+		const mapUpload = (src) => {
+			if (!src || src.includes('/images/cache/') || src.startsWith('data:')) {
+				return null;
+			}
+			try {
+				const pathname = new URL(src, location.origin).pathname.replace(/^\/bbq-blog(?=\/)/, '');
+				const match = pathname.match(/\/images\/uploads\/(.+)$/);
+				if (!match) {
+					return null;
+				}
+				const rel = decodeURIComponent(match[1]).replace(/\.[^.]+$/, '');
+				return {
+					small: '/images/cache/' + rel + '-w720.webp',
+					large: '/images/cache/' + rel + '-w1600.webp',
+				};
+			} catch {
+				return null;
+			}
+		};
+
+		const rewrite = (img) => {
+			const mapped = mapUpload(img.getAttribute('src') || '');
+			if (!mapped) {
+				return;
+			}
+			img.setAttribute('src', mapped.small);
+			img.setAttribute('data-full', mapped.large);
+		};
+
+		const observer = new MutationObserver((records) => {
+			for (const record of records) {
+				for (const node of record.addedNodes) {
+					if (!(node instanceof Element)) {
+						continue;
+					}
+					if (node.tagName === 'IMG') {
+						rewrite(node);
+					}
+					node.querySelectorAll?.('img').forEach(rewrite);
+				}
+			}
+		});
+		observer.observe(document.documentElement, { childList: true, subtree: true });
 	})();
 </script>
 <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
@@ -45,8 +87,6 @@ const { title, description, image = FallbackImage } = Astro.props;
 />
 <meta name="generator" content={Astro.generator} />
 
-<Font cssVariable="--font-atkinson" preload />
-
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
 
@@ -59,7 +99,7 @@ const { title, description, image = FallbackImage } = Astro.props;
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image.src, Astro.url)} />
+<meta property="og:image" content={ogImage} />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />

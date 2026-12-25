@@ -44,7 +44,6 @@ const posts = (await getCollection('blog')).sort(
 							<ProgressiveImage
 								src={post.data.heroImage}
 								alt={post.data.title}
-								width={720}
 								priority={index === 0}
 							/>
 						</a>

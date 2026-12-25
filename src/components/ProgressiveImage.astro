@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { optimizePublicImage } from '../utils/optimize-public-image';
+import { cachePublicUrls } from '../../scripts/optimize-uploads.mjs';
 import { resolvePublicSrc } from '../utils/public-url';
 
 interface Props {
@@ -13,54 +13,37 @@ interface Props {
 	priority?: boolean;
 }
 
-const { src, alt = '', width = 720, class: className, lightbox = false, priority = false } = Astro.props;
+const { src, alt = '', class: className, lightbox = false, priority = false } = Astro.props;
 
-let tinySrc: string | undefined;
-let displaySrc: string;
-let originalSrc: string | undefined;
+let smallSrc: string;
+let largeSrc: string;
 let fullWidth: number | undefined;
 let fullHeight: number | undefined;
 
 if (typeof src === 'string') {
-	const publicSrc = resolvePublicSrc(src);
-	const display = await optimizePublicImage(publicSrc, width, 78);
-	const tiny = await optimizePublicImage(publicSrc, 32, 20);
-	const large = lightbox ? await optimizePublicImage(publicSrc, 1600, 82) : null;
-
-	if (display && tiny) {
-		displaySrc = display.src;
-		tinySrc = tiny.src;
-		originalSrc = large?.src ?? display.src;
-		fullWidth = display.width;
-		fullHeight = display.height;
+	const cached = cachePublicUrls(src);
+	if (cached) {
+		smallSrc = resolvePublicSrc(cached.small);
+		largeSrc = resolvePublicSrc(cached.large);
 	} else {
-		displaySrc = publicSrc;
-		originalSrc = publicSrc;
+		smallSrc = resolvePublicSrc(src);
+		largeSrc = smallSrc;
 	}
 } else {
-	const display = await getImage({ src, width, format: 'webp', quality: 78 });
-	const tiny = await getImage({ src, width: 32, format: 'webp', quality: 20 });
-	const large = lightbox
-		? await getImage({ src, width: 1600, format: 'webp', quality: 82 })
-		: display;
-	displaySrc = display.src;
-	tinySrc = tiny.src;
-	originalSrc = large.src;
-	fullWidth = Number(display.attributes.width) || undefined;
-	fullHeight = Number(display.attributes.height) || undefined;
+	const small = await getImage({ src, width: 720, format: 'webp', quality: 80 });
+	const large = await getImage({ src, width: 1600, format: 'webp', quality: 80 });
+	smallSrc = small.src;
+	largeSrc = large.src;
+	fullWidth = Number(small.attributes.width) || undefined;
+	fullHeight = Number(small.attributes.height) || undefined;
 }
-
-const initialSrc = tinySrc ?? displaySrc;
-const preloadSrc = displaySrc;
 ---
 
-{priority && preloadSrc && <link rel="preload" as="image" href={preloadSrc} type="image/webp" />}
+{priority && <link rel="preload" as="image" href={smallSrc} />}
 <img
 	class:list={['progressive-img', { 'lightbox-image': lightbox }, className]}
-	src={priority ? displaySrc : initialSrc}
-	data-full={tinySrc && !priority ? displaySrc : undefined}
-	data-original={originalSrc}
-	data-lqip={priority ? undefined : tinySrc}
+	src={smallSrc}
+	data-full={largeSrc !== smallSrc ? largeSrc : undefined}
 	alt={alt}
 	width={fullWidth}
 	height={fullHeight}

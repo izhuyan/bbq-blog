@@ -2,12 +2,11 @@
 import { SITE_TITLE } from '../consts';
 import { withBase } from '../utils/paths';
 import ThemeToggle from './ThemeToggle.astro';
-import avatar from '../assets/blog-placeholder-about.jpg';
 ---
 
 <header class="site-header">
 	<a class="brand" href={withBase('/')}>
-		<img src={avatar.src} alt={SITE_TITLE} width="40" height="40" />
+		<img src={withBase('/images/cache/blog-placeholder-about-w720.webp')} alt={SITE_TITLE} width="40" height="40" />
 		<h1 class="brand-name">{SITE_TITLE}</h1>
 	</a>
 	<div class="header-actions">

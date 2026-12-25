@@ -1,0 +1,14 @@
+---
+title: 页面性能测试 080
+description: 页面加载测试条目 080
+pubDate: 2024-03-21
+heroImage: /images/uploads/blog-placeholder-5.jpg
+---
+
+这是用于加载速度测试的页面 **080**。
+
+正文里放一张图，封面和内容都走 uploads 缓存。
+
+![测试图 080](/images/uploads/blog-placeholder-5.jpg)
+
+第二段用来撑开页面高度，方便观察图片懒加载和预取。重复内容不会进入生产环境，测完可以删掉 `load-test-` 开头的文件。

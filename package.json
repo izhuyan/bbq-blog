@@ -6,7 +6,9 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "optimize-images": "node scripts/optimize-uploads.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/optimize-uploads.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

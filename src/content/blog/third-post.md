@@ -2,7 +2,7 @@
 title: 'Third post'
 description: 'Lorem ipsum dolor sit amet'
 pubDate: 2022-07-22
-heroImage: '../../assets/blog-placeholder-2.jpg'
+heroImage: /images/uploads/blog-placeholder-2.jpg
 tags: [生活, 碎碎念]
 ---
 
