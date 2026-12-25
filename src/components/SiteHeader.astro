@@ -11,7 +11,7 @@ import avatar from '../assets/blog-placeholder-about.jpg';
 		<h1 class="brand-name">{SITE_TITLE}</h1>
 	</a>
 	<div class="header-actions">
-		<a class="icon-btn rss" href={withBase('/rss.xml')} target="_blank" rel="noreferrer">
+		<a class="icon-btn rss" href={withBase('/rss.xml')} target="_blank" rel="noreferrer" data-astro-prefetch="false">
 			<span class="sr-only">RSS</span>
 			<svg viewBox="0 0 1024 1024" aria-hidden="true">
 				<path
@@ -19,7 +19,7 @@ import avatar from '../assets/blog-placeholder-about.jpg';
 				></path>
 			</svg>
 		</a>
-		<a class="icon-btn" href={withBase('/sitemap-index.xml')} target="_blank" rel="noreferrer">
+		<a class="icon-btn" href={withBase('/sitemap-index.xml')} target="_blank" rel="noreferrer" data-astro-prefetch="false">
 			<span class="sr-only">网站地图</span>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<path

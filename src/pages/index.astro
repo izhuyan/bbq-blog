@@ -41,7 +41,12 @@ const posts = (await getCollection('blog')).sort(
 					{post.data.description && <p class="tl-excerpt">{post.data.description}</p>}
 					{post.data.heroImage && (
 						<a class="tl-cover" href={withBase(`/blog/${post.id}/`)}>
-							<ProgressiveImage src={post.data.heroImage} alt={post.data.title} width={720} />
+							<ProgressiveImage
+								src={post.data.heroImage}
+								alt={post.data.title}
+								width={720}
+								priority={index === 0}
+							/>
 						</a>
 					)}
 				</TimelineItem>

@@ -10,9 +10,10 @@ interface Props {
 	width?: number;
 	class?: string;
 	lightbox?: boolean;
+	priority?: boolean;
 }
 
-const { src, alt = '', width = 720, class: className, lightbox = false } = Astro.props;
+const { src, alt = '', width = 720, class: className, lightbox = false, priority = false } = Astro.props;
 
 let tinySrc: string | undefined;
 let displaySrc: string;
@@ -50,17 +51,20 @@ if (typeof src === 'string') {
 }
 
 const initialSrc = tinySrc ?? displaySrc;
+const preloadSrc = displaySrc;
 ---
 
+{priority && preloadSrc && <link rel="preload" as="image" href={preloadSrc} type="image/webp" />}
 <img
 	class:list={['progressive-img', { 'lightbox-image': lightbox }, className]}
-	src={initialSrc}
-	data-full={tinySrc ? displaySrc : undefined}
+	src={priority ? displaySrc : initialSrc}
+	data-full={tinySrc && !priority ? displaySrc : undefined}
 	data-original={originalSrc}
-	data-lqip={tinySrc}
+	data-lqip={priority ? undefined : tinySrc}
 	alt={alt}
 	width={fullWidth}
 	height={fullHeight}
-	loading="lazy"
+	loading={priority ? 'eager' : 'lazy'}
+	fetchpriority={priority ? 'high' : 'auto'}
 	decoding="async"
 />

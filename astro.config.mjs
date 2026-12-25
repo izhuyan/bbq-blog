@@ -13,6 +13,10 @@ export default defineConfig({
 	build: {
 		inlineStylesheets: 'always',
 	},
+	prefetch: {
+		prefetchAll: true,
+		defaultStrategy: 'viewport',
+	},
 	integrations: [mdx(), sitemap(), react()],
 	markdown: {
 		remarkPlugins: [remarkLqip],
